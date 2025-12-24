@@ -1,0 +1,208 @@
+# Wallrun configuration
+
+wallrun:
+  # --- Core movement ---
+  # Horizontal speed while wallrunning (double, min 0.0, max 2.0, safe 0.20..0.60).
+  # In-game: /wallrun config global set wallrun.speed <value>
+  speed: 0.38
+  # Push amount away from the wall while wallrunning (double, min 0.0, max 1.0, safe 0.03..0.12).
+  # In-game: /wallrun config global set wallrun.push <value>
+  push: 0.08
+  # Distance used to check if a wall exists next to the player (double, blocks, min 0.1, max 2.0, safe 0.3..0.6).
+  # In-game: /wallrun config global set wallrun.wall_check_distance <value>
+  wall_check_distance: 0.4
+  # Minimum squared movement length to consider as "moving" (double, min 0.0, max 0.01, safe 0.0002..0.002).
+  # In-game: /wallrun config global set wallrun.move_threshold_sq <value>
+  move_threshold_sq: 0.0004
+  # Minimum squared direction length required to normalize input direction (double, min 0.0, max 0.01, safe 0.0005..0.003).
+  # In-game: /wallrun config global set wallrun.dir_threshold_sq <value>
+  dir_threshold_sq: 0.001
+  # Dot-product threshold to consider movement as "forward" (double, min 0.0, max 1.0, safe 0.2..0.5).
+  # In-game: /wallrun config global set wallrun.forward_dot_threshold <value>
+  forward_dot_threshold: 0.3
+
+  # --- Timing ---
+  # Time window after a sprint jump where wallrun can start (int, ms, min 0, max 10000, safe 800..2500).
+  # In-game: /wallrun config global set wallrun.sprint_jump_window_ms <value>
+  sprint_jump_window_ms: 1500
+  # Grace period after stopping forward input before wallrun ends (int, ms, min 0, max 5000, safe 300..1500).
+  # In-game: /wallrun config global set wallrun.move_grace_ms <value>
+  move_grace_ms: 1000
+  # Cooldown after a walljump before wallrun can start again (int, ms, min 0, max 5000, safe 150..800).
+  # In-game: /wallrun config global set wallrun.wallrun_jump_cooldown_ms <value>
+  wallrun_jump_cooldown_ms: 300
+  # Maximum continuous wallrun time before stamina is exhausted (int, ms, min 0, max 10000, safe 1200..4000).
+  # In-game: /wallrun config global set wallrun.max_duration_ms <value>
+  max_duration_ms: 2500
+  # Time after wallrun where fall damage is cancelled (int, ms, min 0, max 10000, safe 300..1500).
+  # In-game: /wallrun config global set wallrun.fall_damage_grace_ms <value>
+  fall_damage_grace_ms: 1000
+
+  # --- Stamina ---
+  # Enable or disable stamina limiting (boolean).
+  # In-game: /wallrun config global set wallrun.stamina_enabled <value>
+  stamina_enabled: true
+  # Stamina display mode (string: title, bossbar, none).
+  # In-game: /wallrun config global set wallrun.stamina_display <value>
+  stamina_display: title
+  # Title format (string, supports {percent} and {bar}).
+  # In-game: /wallrun config global set wallrun.stamina_title_format <value>
+  stamina_title_format: "Stamina {bar} {percent}%"
+  # Bossbar format (string, supports {percent}).
+  # In-game: /wallrun config global set wallrun.stamina_bossbar_format <value>
+  stamina_bossbar_format: "Stamina {percent}%"
+  stamina_title:
+    # Title fade-in time (int, ticks, min 0, max 100, safe 0..10).
+    # In-game: /wallrun config global set wallrun.stamina_title.fade_in <value>
+    fade_in: 0
+    # Title stay time (int, ticks, min 0, max 200, safe 10..40).
+    # In-game: /wallrun config global set wallrun.stamina_title.stay <value>
+    stay: 15
+    # Title fade-out time (int, ticks, min 0, max 100, safe 0..10).
+    # In-game: /wallrun config global set wallrun.stamina_title.fade_out <value>
+    fade_out: 5
+  stamina_bar:
+    # Bar length in characters (int, min 1, max 50, safe 10..30).
+    # In-game: /wallrun config global set wallrun.stamina_bar.length <value>
+    length: 20
+    # Bar filled character(s) (string, safe "#", "|", "#").
+    # In-game: /wallrun config global set wallrun.stamina_bar.filled <value>
+    filled: "#"
+    # Bar empty character(s) (string, safe "-", ".", "=").
+    # In-game: /wallrun config global set wallrun.stamina_bar.empty <value>
+    empty: "-"
+    # Bar opening wrapper (string, safe "[", "<", "{").
+    # In-game: /wallrun config global set wallrun.stamina_bar.open <value>
+    open: "["
+    # Bar closing wrapper (string, safe "]", ">", "}").
+    # In-game: /wallrun config global set wallrun.stamina_bar.close <value>
+    close: "]"
+    # Render the filled part in bold (boolean).
+    # In-game: /wallrun config global set wallrun.stamina_bar.bold <value>
+    bold: true
+  stamina_colors:
+    # Color for the filled part of the bar (ChatColor enum name).
+    # In-game: /wallrun config global set wallrun.stamina_colors.bar_filled <value>
+    bar_filled: AQUA
+    # Color for the empty part of the bar (ChatColor enum name).
+    # In-game: /wallrun config global set wallrun.stamina_colors.bar_empty <value>
+    bar_empty: DARK_GRAY
+    # Color for the bar frame (ChatColor enum name).
+    # In-game: /wallrun config global set wallrun.stamina_colors.bar_frame <value>
+    bar_frame: DARK_GRAY
+    # Color for the percentage number (ChatColor enum name).
+    # In-game: /wallrun config global set wallrun.stamina_colors.percent <value>
+    percent: GOLD
+  stamina_bossbar:
+    # Bossbar style (BarStyle enum name, safe SOLID, SEGMENTED_10, SEGMENTED_20).
+    # In-game: /wallrun config global set wallrun.stamina_bossbar.style <value>
+    style: SOLID
+    colors:
+      # Color when stamina is high (BarColor enum name, safe GREEN/LIME).
+      # In-game: /wallrun config global set wallrun.stamina_bossbar.colors.full <value>
+      full: GREEN
+      # Color when stamina is mid (BarColor enum name, safe YELLOW).
+      # In-game: /wallrun config global set wallrun.stamina_bossbar.colors.mid <value>
+      mid: YELLOW
+      # Color when stamina is low (BarColor enum name, safe RED/PINK).
+      # In-game: /wallrun config global set wallrun.stamina_bossbar.colors.low <value>
+      low: RED
+
+  # --- Walljump ---
+  # Upward boost added on walljump (double, min 0.0, max 2.0, safe 0.2..0.6).
+  # In-game: /wallrun config global set wallrun.jump_boost_y <value>
+  jump_boost_y: 0.3
+  # Horizontal push magnitude applied on walljump (double, blocks, min 0.0, max 5.0, safe 0.6..2.0).
+  # In-game: /wallrun config global set wallrun.wallrun_jump_push <value>
+  wallrun_jump_push: 1.2
+
+  # --- Re-grab prevention ---
+  # Radius around the last walljump where re-grabbing the same wall is blocked (double, blocks, min 0.0, max 10.0, safe 2.0..4.0).
+  # In-game: /wallrun config global set wallrun.regrab_radius <value>
+  regrab_radius: 3.0
+  # Dot threshold to decide if two walls are the "same" wall (double, min 0.0, max 1.0, safe 0.7..0.95).
+  # In-game: /wallrun config global set wallrun.same_wall_dot <value>
+  same_wall_dot: 0.8
+
+sounds:
+  # Master switch for all wallrun sounds (boolean).
+  # In-game: /wallrun config global set sounds.enabled <value>
+  enabled: true
+
+  wallrun_start:
+    # Sound played when wallrun starts (Sound enum name).
+    # In-game: /wallrun config global set sounds.wallrun_start.name <value>
+    name: BLOCK_SLIME_BLOCK_STEP
+    # Volume for wallrun start sound (double, min 0.0, max 2.0, safe 0.3..1.2).
+    # In-game: /wallrun config global set sounds.wallrun_start.volume <value>
+    volume: 0.6
+    # Pitch for wallrun start sound (double, min 0.5, max 2.0, safe 0.8..1.6).
+    # In-game: /wallrun config global set sounds.wallrun_start.pitch <value>
+    pitch: 1.2
+
+  wallrun_jump_main:
+    # Primary sound played on walljump (Sound enum name).
+    # In-game: /wallrun config global set sounds.wallrun_jump_main.name <value>
+    name: ENTITY_PLAYER_ATTACK_SWEEP
+    # Volume for the primary walljump sound (double, min 0.0, max 2.0, safe 0.4..1.4).
+    # In-game: /wallrun config global set sounds.wallrun_jump_main.volume <value>
+    volume: 0.7
+    # Pitch for the primary walljump sound (double, min 0.5, max 2.0, safe 0.8..1.6).
+    # In-game: /wallrun config global set sounds.wallrun_jump_main.pitch <value>
+    pitch: 1.3
+
+  wallrun_jump_accent:
+    # Secondary accent sound played on walljump (Sound enum name).
+    # In-game: /wallrun config global set sounds.wallrun_jump_accent.name <value>
+    name: ENTITY_PLAYER_ATTACK_STRONG
+    # Volume for the accent walljump sound (double, min 0.0, max 2.0, safe 0.3..1.2).
+    # In-game: /wallrun config global set sounds.wallrun_jump_accent.volume <value>
+    volume: 0.6
+    # Pitch for the accent walljump sound (double, min 0.5, max 2.0, safe 0.8..1.6).
+    # In-game: /wallrun config global set sounds.wallrun_jump_accent.pitch <value>
+    pitch: 1.1
+
+particles:
+  wallrun_jump:
+    # Particle type used on walljump (Particle enum name).
+    # In-game: /wallrun config global set particles.wallrun_jump.type <value>
+    type: CLOUD
+    # Particle count spawned on walljump (int, min 0, max 100, safe 6..24).
+    # In-game: /wallrun config global set particles.wallrun_jump.count <value>
+    count: 12
+    # Horizontal X offset spread for jump particles (double, blocks, min 0.0, max 2.0, safe 0.1..0.5).
+    # In-game: /wallrun config global set particles.wallrun_jump.offset_x <value>
+    offset_x: 0.25
+    # Vertical Y offset spread for jump particles (double, blocks, min 0.0, max 2.0, safe 0.05..0.3).
+    # In-game: /wallrun config global set particles.wallrun_jump.offset_y <value>
+    offset_y: 0.1
+    # Horizontal Z offset spread for jump particles (double, blocks, min 0.0, max 2.0, safe 0.1..0.5).
+    # In-game: /wallrun config global set particles.wallrun_jump.offset_z <value>
+    offset_z: 0.25
+    # Particle speed for jump particles (double, min 0.0, max 1.0, safe 0.01..0.05).
+    # In-game: /wallrun config global set particles.wallrun_jump.speed <value>
+    speed: 0.02
+
+update_check:
+  # Enables the Modrinth update check (boolean).
+  # In-game: /wallrun config global set update_check.enabled <value>
+  enabled: true
+  # Notify operators on join when a newer version is available (boolean).
+  # In-game: /wallrun config global set update_check.notify_ops_on_join <value>
+  notify_ops_on_join: true
+  # Log update info on server startup (boolean).
+  # In-game: /wallrun config global set update_check.notify_on_startup <value>
+  notify_on_startup: true
+  # Release channel to track (string: release, beta, alpha).
+  # In-game: /wallrun config global set update_check.channel <value>
+  channel: release
+  # Modrinth project ID (string).
+  # In-game: /wallrun config global set update_check.project_id <value>
+  project_id: jbXydfr5
+  # Minimum time between checks (int, minutes, min 1).
+  # In-game: /wallrun config global set update_check.interval_minutes <value>
+  interval_minutes: 120
+  # HTTP timeout for the update check (int, ms, min 1000).
+  # In-game: /wallrun config global set update_check.timeout_ms <value>
+  timeout_ms: 4000
+

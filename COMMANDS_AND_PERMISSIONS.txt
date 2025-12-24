@@ -1,0 +1,228 @@
+Wallrun Commands and Permissions
+===============================
+
+Overview
+- Commands are player-only. The console cannot use them.
+- All /wallrun subcommands require the base permission: wallrun.command
+- Permission defaults are set to op in plugin.yml.
+- Per-player overrides are stored in players.yml.
+- Placeholders:
+  - <path> is the exact config key from config.yml
+  - <value> is the new value for that key
+
+Value formats for /wallrun config ... set
+- Numbers: use plain numbers (e.g. 0.45, 1200)
+- Booleans: true or false
+- Enums: use the enum name (usually uppercase), for example:
+  - ChatColor: AQUA, DARK_GRAY, GOLD
+  - Sound: ENTITY_PLAYER_ATTACK_SWEEP
+  - Particle: CLOUD
+  - BarColor: GREEN
+  - BarStyle: SOLID
+
+Commands
+1) /wallrun
+   - Shows the command help
+   - Permission: wallrun.command
+
+2) /wallrun status
+   - Shows the current wallrun status and key settings
+   - Permission: wallrun.command
+
+3) /wallrun enable (alias: /wallrun on)
+   - Enables wallrun for the player
+   - Permissions:
+     - wallrun.command
+     - wallrun.toggle.on
+
+4) /wallrun disable (alias: /wallrun off)
+   - Disables wallrun for the player
+   - Permissions:
+     - wallrun.command
+     - wallrun.toggle.off
+
+5) /wallrun config global get <path>
+   - Reads a global config value from config.yml
+   - Permissions:
+     - wallrun.command
+     - wallrun.config.<path> OR wallrun.config.*
+
+6) /wallrun config global set <path> <value>
+   - Changes a global config value and saves to config.yml
+   - Permissions:
+     - wallrun.command
+     - wallrun.config.<path> OR wallrun.config.*
+   - Example:
+     - /wallrun config global set wallrun.speed 0.45
+
+7) /wallrun config self get <path>
+   - Reads your effective config value (override or global)
+   - Permissions:
+     - wallrun.command
+     - wallrun.config.<path> OR wallrun.config.*
+
+8) /wallrun config self set <path> <value>
+   - Sets your personal override and stores it in players.yml
+   - Permissions:
+     - wallrun.command
+     - wallrun.config.<path> OR wallrun.config.*
+
+9) /wallrun config self reset [<path>]
+   - Clears your personal override(s)
+   - Permissions:
+     - wallrun.command
+     - wallrun.config.* (required for full reset without a path)
+
+10) /wallrun config player get <player> <path>
+   - Reads another player's effective config value
+   - Permissions:
+     - wallrun.command
+     - wallrun.config.player
+     - wallrun.config.<path> OR wallrun.config.*
+
+11) /wallrun config player set <player> <path> <value>
+   - Sets another player's override and stores it in players.yml
+   - Permissions:
+     - wallrun.command
+     - wallrun.config.player
+     - wallrun.config.<path> OR wallrun.config.*
+
+12) /wallrun config player reset <player> [<path>]
+   - Clears another player's override(s)
+   - Permissions:
+     - wallrun.command
+     - wallrun.config.player
+     - wallrun.config.* (required for full reset without a path)
+
+13) /wallrun stamina <on|off|status>
+   - Enables or disables the stamina display for the player
+   - Aliases:
+     - on: enable, show
+     - off: disable, hide
+   - Permissions:
+     - wallrun.command
+
+14) /wallrun reload
+   - Reloads the config from disk and rebuilds internal settings
+   - Permissions:
+     - wallrun.command
+     - wallrun.reload
+
+15) /wallrun gui [admin]
+   - Opens the Wallrun GUI menu (player menu by default)
+   - Use /wallrun gui admin for the admin menu
+   - Permissions:
+     - wallrun.command
+     - admin menu: any wallrun.config.<path>, wallrun.config.*, wallrun.config.player, or wallrun.reload
+   - Notes:
+     - GUI uses the same permissions as the command equivalents
+     - Right-click a config entry to reset a player override
+
+16) /wallrun setup
+   - Opens the setup wizard for global config (walkthrough)
+   - Intended for operators/admins
+   - Permissions:
+     - wallrun.command
+     - Operator or wallrun.admin or wallrun.reload
+
+Base Permissions
+- wallrun.use
+  - Allows the player to wallrun (movement ability)
+- wallrun.command
+  - Allows the player to use /wallrun
+- wallrun.toggle.on
+  - Allows /wallrun enable
+- wallrun.toggle.off
+  - Allows /wallrun disable
+- wallrun.reload
+  - Allows /wallrun reload
+- wallrun.config.player
+  - Allows /wallrun config player ...
+- wallrun.config.*
+  - Grants all config permissions below
+- wallrun.admin
+  - Grants all Wallrun permissions (includes wallrun.config.*)
+
+Config Permissions (use with /wallrun config global/self/player set|get)
+Note: Permission node is always wallrun.config.<path>
+
+Core movement
+- wallrun.speed -> wallrun.config.wallrun.speed
+- wallrun.push -> wallrun.config.wallrun.push
+- wallrun.wall_check_distance -> wallrun.config.wallrun.wall_check_distance
+- wallrun.move_threshold_sq -> wallrun.config.wallrun.move_threshold_sq
+- wallrun.dir_threshold_sq -> wallrun.config.wallrun.dir_threshold_sq
+- wallrun.forward_dot_threshold -> wallrun.config.wallrun.forward_dot_threshold
+
+Timing
+- wallrun.sprint_jump_window_ms -> wallrun.config.wallrun.sprint_jump_window_ms
+- wallrun.move_grace_ms -> wallrun.config.wallrun.move_grace_ms
+- wallrun.wallrun_jump_cooldown_ms -> wallrun.config.wallrun.wallrun_jump_cooldown_ms
+- wallrun.max_duration_ms -> wallrun.config.wallrun.max_duration_ms
+- wallrun.fall_damage_grace_ms -> wallrun.config.wallrun.fall_damage_grace_ms
+
+Stamina
+- wallrun.stamina_enabled -> wallrun.config.wallrun.stamina_enabled
+- wallrun.stamina_display -> wallrun.config.wallrun.stamina_display
+- wallrun.stamina_title_format -> wallrun.config.wallrun.stamina_title_format
+- wallrun.stamina_bossbar_format -> wallrun.config.wallrun.stamina_bossbar_format
+- wallrun.stamina_title.fade_in -> wallrun.config.wallrun.stamina_title.fade_in
+- wallrun.stamina_title.stay -> wallrun.config.wallrun.stamina_title.stay
+- wallrun.stamina_title.fade_out -> wallrun.config.wallrun.stamina_title.fade_out
+
+Stamina bar
+- wallrun.stamina_bar.length -> wallrun.config.wallrun.stamina_bar.length
+- wallrun.stamina_bar.filled -> wallrun.config.wallrun.stamina_bar.filled
+- wallrun.stamina_bar.empty -> wallrun.config.wallrun.stamina_bar.empty
+- wallrun.stamina_bar.open -> wallrun.config.wallrun.stamina_bar.open
+- wallrun.stamina_bar.close -> wallrun.config.wallrun.stamina_bar.close
+- wallrun.stamina_bar.bold -> wallrun.config.wallrun.stamina_bar.bold
+
+Stamina colors
+- wallrun.stamina_colors.bar_filled -> wallrun.config.wallrun.stamina_colors.bar_filled
+- wallrun.stamina_colors.bar_empty -> wallrun.config.wallrun.stamina_colors.bar_empty
+- wallrun.stamina_colors.bar_frame -> wallrun.config.wallrun.stamina_colors.bar_frame
+- wallrun.stamina_colors.percent -> wallrun.config.wallrun.stamina_colors.percent
+
+Stamina bossbar
+- wallrun.stamina_bossbar.style -> wallrun.config.wallrun.stamina_bossbar.style
+- wallrun.stamina_bossbar.colors.full -> wallrun.config.wallrun.stamina_bossbar.colors.full
+- wallrun.stamina_bossbar.colors.mid -> wallrun.config.wallrun.stamina_bossbar.colors.mid
+- wallrun.stamina_bossbar.colors.low -> wallrun.config.wallrun.stamina_bossbar.colors.low
+
+Walljump
+- wallrun.jump_boost_y -> wallrun.config.wallrun.jump_boost_y
+- wallrun.wallrun_jump_push -> wallrun.config.wallrun.wallrun_jump_push
+
+Re-grab prevention
+- wallrun.regrab_radius -> wallrun.config.wallrun.regrab_radius
+- wallrun.same_wall_dot -> wallrun.config.wallrun.same_wall_dot
+
+Sounds
+- sounds.enabled -> wallrun.config.sounds.enabled
+- sounds.wallrun_start.name -> wallrun.config.sounds.wallrun_start.name
+- sounds.wallrun_start.volume -> wallrun.config.sounds.wallrun_start.volume
+- sounds.wallrun_start.pitch -> wallrun.config.sounds.wallrun_start.pitch
+- sounds.wallrun_jump_main.name -> wallrun.config.sounds.wallrun_jump_main.name
+- sounds.wallrun_jump_main.volume -> wallrun.config.sounds.wallrun_jump_main.volume
+- sounds.wallrun_jump_main.pitch -> wallrun.config.sounds.wallrun_jump_main.pitch
+- sounds.wallrun_jump_accent.name -> wallrun.config.sounds.wallrun_jump_accent.name
+- sounds.wallrun_jump_accent.volume -> wallrun.config.sounds.wallrun_jump_accent.volume
+- sounds.wallrun_jump_accent.pitch -> wallrun.config.sounds.wallrun_jump_accent.pitch
+
+Particles
+- particles.wallrun_jump.type -> wallrun.config.particles.wallrun_jump.type
+- particles.wallrun_jump.count -> wallrun.config.particles.wallrun_jump.count
+- particles.wallrun_jump.offset_x -> wallrun.config.particles.wallrun_jump.offset_x
+- particles.wallrun_jump.offset_y -> wallrun.config.particles.wallrun_jump.offset_y
+- particles.wallrun_jump.offset_z -> wallrun.config.particles.wallrun_jump.offset_z
+- particles.wallrun_jump.speed -> wallrun.config.particles.wallrun_jump.speed
+
+Update check
+- update_check.enabled -> wallrun.config.update_check.enabled
+- update_check.notify_ops_on_join -> wallrun.config.update_check.notify_ops_on_join
+- update_check.notify_on_startup -> wallrun.config.update_check.notify_on_startup
+- update_check.channel -> wallrun.config.update_check.channel
+- update_check.project_id -> wallrun.config.update_check.project_id
+- update_check.interval_minutes -> wallrun.config.update_check.interval_minutes
+- update_check.timeout_ms -> wallrun.config.update_check.timeout_ms
